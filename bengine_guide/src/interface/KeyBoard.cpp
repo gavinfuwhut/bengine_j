@@ -1,0 +1,137 @@
+#include "interface/KeyBoard.h"
+#include <iostream>
+
+KeyBoard::KeyBoard(){
+    userCmd = UserCommand::NONE;
+    userValue.setZero();
+
+    tcgetattr( fileno( stdin ), &_oldSettings );
+    _newSettings = _oldSettings;
+    _newSettings.c_lflag &= (~ICANON & ~ECHO);
+    tcsetattr( fileno( stdin ), TCSANOW, &_newSettings );
+
+    pthread_create(&_tid, NULL, runKeyBoard, (void*)this);
+}
+
+KeyBoard::~KeyBoard(){
+    pthread_cancel(_tid);
+    pthread_join(_tid, NULL);
+    tcsetattr( fileno( stdin ), TCSANOW, &_oldSettings );
+}
+
+UserCommand KeyBoard::checkCmd(){
+    switch (_c){
+    case '1':
+        std::cout << "passive"  << std::endl;
+        return UserCommand::L2_B;
+    case '2':
+        std::cout << "FixeStand"  << std::endl;
+        return UserCommand::L2_A;
+    case '3':
+        std::cout << "FreeStand"  << std::endl;
+        return UserCommand::L2_X;
+    case '4':
+        std::cout << "Trotting"  << std::endl;
+        return UserCommand::START;
+#ifdef COMPILE_WITH_MOVE_BASE
+    case '5':
+        return UserCommand::L2_Y;
+#endif  // COMPILE_WITH_MOVE_BASE
+    case '6':
+        std::cout << "VMC"  << std::endl;
+        return UserCommand::VMC;
+    case '0':
+        return UserCommand::L1_X;
+    case '9':
+        std::cout << "swingTest"  << std::endl;
+        return UserCommand::L1_A;
+    case '8':
+        return UserCommand::L1_Y;
+    case ' ':
+        userValue.setZero();
+        return UserCommand::NONE;
+    default:
+        return UserCommand::NONE;
+    }
+}
+
+void KeyBoard::changeValue(){
+    switch (_c){
+    case 'w':case 'W':
+        userValue.ly = min<float>(userValue.ly+sensitivityLeft, 1.0);
+        break;
+    case 's':case 'S':
+        userValue.ly = max<float>(userValue.ly-sensitivityLeft, -1.0);
+        break;
+    case 'd':case 'D':
+        userValue.lx = min<float>(userValue.lx+sensitivityLeft, 1.0);
+        break;
+    case 'a':case 'A':
+        userValue.lx = max<float>(userValue.lx-sensitivityLeft, -1.0);
+        break;
+
+    case 'i':case 'I':
+        userValue.ry = min<float>(userValue.ry+sensitivityRight, 1.0);
+        break;
+    case 'k':case 'K':
+        userValue.ry = max<float>(userValue.ry-sensitivityRight, -1.0);
+        break;
+    case 'l':case 'L':
+        userValue.rx = min<float>(userValue.rx+sensitivityRight, 1.0);
+        break;
+    case 'j':case 'J':
+        userValue.rx = max<float>(userValue.rx-sensitivityRight, -1.0);
+        break;
+
+    case 'z':case 'Z':
+        Vmc_pd[0] ++;
+        std::cout << "Kpp"  << Vmc_pd[0]<<std::endl;
+        break;
+    case 'x':case 'X':
+        Vmc_pd[1] ++;
+        std::cout << "Kdp"  << Vmc_pd[1]<<std::endl;
+        break;
+    case 'c':case 'C':
+        Vmc_pd[2] ++;
+        std::cout << "Kpw"  << Vmc_pd[2]<<std::endl;
+        break;
+    case 'v':case 'V':
+        Vmc_pd[3] ++;
+        std::cout << "Kdw"  << Vmc_pd[3]<<std::endl;
+        break;
+    case 'b':case 'B':
+        Vmc_pd[4] ++;
+        std::cout << "Kps"  << Vmc_pd[4]<<std::endl;
+        break;
+    case 'n':case 'N':
+        Vmc_pd[5] ++;
+        std::cout << "Kds"  << Vmc_pd[5]<<std::endl;
+        break;
+    default:
+        break;
+    }
+}
+
+void* KeyBoard::runKeyBoard(void *arg){
+    ((KeyBoard*)arg)->run(NULL);
+    return NULL;
+}
+
+void* KeyBoard::run(void *arg){
+    while(1){
+        FD_ZERO(&set);
+        FD_SET( fileno( stdin ), &set );
+
+        res = select( fileno( stdin )+1, &set, NULL, NULL, NULL);
+
+        if(res > 0){
+            ret = read( fileno( stdin ), &_c, 1 );
+            userCmd = checkCmd();
+            if(userCmd == UserCommand::NONE)
+                changeValue();
+            _c = '\0';
+        }
+        usleep(1000);
+    }
+    return NULL;
+}
