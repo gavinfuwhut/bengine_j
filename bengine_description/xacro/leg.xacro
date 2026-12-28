@@ -1,0 +1,700 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <link name="RF_hip_Link">
+    <inertial>
+      <origin
+        xyz="0.12302 -0.014803 0.0045759"
+        rpy="0 0 0" />
+      <mass
+        value="3.5" />
+      <inertia
+        ixx="0.0042218"
+        ixy="4.9744E-06"
+        ixz="-7.3414E-06"
+        iyy="0.0076643"
+        iyz="-1.383E-05"
+        izz="0.0049071" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RF_hip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RF_hip_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RF_hip_joint"
+    type="revolute">
+    <origin
+      xyz="0.2265 -0.077 0.0015"
+      rpy="0 0 0" />
+    <parent
+      link="trunk" />
+    <child
+      link="RF_hip_Link" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+  <link
+    name="RF_thigh_Link">
+    <inertial>
+      <origin
+        xyz="-0.11607 -0.12797 -0.031533"
+        rpy="0 0 0" />
+      <mass
+        value="1.0646" />
+      <inertia
+        ixx="0.0016995"
+        ixy="-7.7069E-05"
+        ixz="-0.0017725"
+        iyy="0.0076015"
+        iyz="-6.3648E-05"
+        izz="0.0060499" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RF_thigh_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RF_thigh_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RF_thigh_joint"
+    type="revolute">
+    <origin
+      xyz="0.1261 0.023547 0.0041049"
+      rpy="0 0 0" />
+    <parent
+      link="RF_hip_Link" />
+    <child
+      link="RF_thigh_Link" />
+    <axis
+      xyz="0 0.99994 -0.011082" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+  <link
+    name="RF_calf_Link">
+    <inertial>
+      <origin
+        xyz="0.095058 -3.2013E-05 -0.0011447"
+        rpy="0 0 0" />
+      <mass
+        value="0.38063" />
+      <inertia
+        ixx="0.0001865"
+        ixy="3.5128E-06"
+        ixz="0.00040489"
+        iyy="0.0059361"
+        iyz="-1.6036E-06"
+        izz="0.005786" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RF_calf_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8902 0.8902 0.91373 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RF_calf_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RF_calf_joint"
+    type="revolute">
+    <origin
+      xyz="-0.27761 -0.13225 -0.11225"
+      rpy="0 0 0" />
+    <parent
+      link="RF_thigh_Link" />
+    <child
+      link="RF_calf_Link" />
+    <axis
+      xyz="0 0.99994 -0.011082" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+
+  <link name="LF_hip_Link">
+    <inertial>
+      <origin
+        xyz="0.12306 0.014865 0.0043544"
+        rpy="0 0 0" />
+      <mass
+        value="3.5" />
+      <inertia
+        ixx="0.0042348"
+        ixy="-8.2526E-06"
+        ixz="5.6433E-06"
+        iyy="0.0076642"
+        iyz="-2.2682E-05"
+        izz="0.0048942" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LF_hip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LF_hip_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="LF_hip_joint"
+    type="revolute">
+    <origin
+      xyz="0.2265 0.077 0.0015"
+      rpy="0 0 0" />
+    <parent
+      link="trunk" />
+    <child
+      link="LF_hip_Link" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+  <link
+    name="LF_thigh_Link">
+    <inertial>
+      <origin
+        xyz="-0.11651 0.12753 -0.031718"
+        rpy="0 0 0" />
+      <mass
+        value="1.0646" />
+      <inertia
+        ixx="0.0016558"
+        ixy="5.2879E-05"
+        ixz="-0.0017174"
+        iyy="0.007603"
+        iyz="4.2928E-05"
+        izz="0.0060922" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LF_thigh_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LF_thigh_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="LF_thigh_joint"
+    type="revolute">
+    <origin
+      xyz="0.1261 -0.023488 0.0044285"
+      rpy="0 0 0" />
+    <parent
+      link="LF_hip_Link" />
+    <child
+      link="LF_thigh_Link" />
+    <axis
+      xyz="0 -1 0.0026781" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+  <link
+    name="LF_calf_Link">
+    <inertial>
+      <origin
+        xyz="0.095053 -2.3398E-05 -0.0015208"
+        rpy="0 0 0" />
+      <mass
+        value="0.38063" />
+      <inertia
+        ixx="0.00018979"
+        ixy="1.6936E-07"
+        ixz="0.00042703"
+        iyy="0.0059361"
+        iyz="-3.4737E-07"
+        izz="0.0057827" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LF_calf_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8902 0.8902 0.91373 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LF_calf_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="LF_calf_joint"
+    type="revolute">
+    <origin
+      xyz="-0.27911 0.1307 -0.11035"
+      rpy="0 0 0" />
+    <parent
+      link="LF_thigh_Link" />
+    <child
+      link="LF_calf_Link" />
+    <axis
+      xyz="0 -1 -0.0026781" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+
+  <link name="RB_hip_Link">
+    <inertial>
+      <origin
+        xyz="-0.12317 -0.014819 0.0043157"
+        rpy="0 0 0" />
+      <mass
+        value="3.5" />
+      <inertia
+        ixx="0.0042981"
+        ixy="-1.6875E-05"
+        ixz="3.8001E-05"
+        iyy="0.0076641"
+        iyz="-2.4922E-05"
+        izz="0.004831" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RB_hip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RB_hip_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RB_hip_joint"
+    type="revolute">
+    <origin
+      xyz="-0.2265 -0.077 0.0015"
+      rpy="0 0 0" />
+    <parent
+      link="trunk" />
+    <child
+      link="RB_hip_Link" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+  <link
+    name="RB_thigh_Link">
+    <inertial>
+      <origin
+        xyz="-0.11574 -0.12789 -0.033046"
+        rpy="0 0 0" />
+      <mass
+        value="1.0646" />
+      <inertia
+        ixx="0.0017348"
+        ixy="-7.1927E-05"
+        ixz="-0.0018152"
+        iyy="0.0076018"
+        iyz="-5.9797E-05"
+        izz="0.0060142" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RB_thigh_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RB_thigh_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RB_thigh_joint"
+    type="revolute">
+    <origin
+      xyz="-0.1261 0.023535 0.0041727"
+      rpy="0 0 0" />
+    <parent
+      link="RB_hip_Link" />
+    <child
+      link="RB_thigh_Link" />
+    <axis
+      xyz="0 0.99997 -0.008203" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+  <link
+    name="RB_calf_Link">
+    <inertial>
+      <origin
+        xyz="0.095065 -1.9394E-05 -8.0663E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.38063" />
+      <inertia
+        ixx="0.00017761"
+        ixy="1.7961E-06"
+        ixz="0.00033783"
+        iyy="0.0059361"
+        iyz="-1.1103E-06"
+        izz="0.0057949" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RB_calf_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8902 0.8902 0.91373 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/RB_calf_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RB_calf_joint"
+    type="revolute">
+    <origin
+      xyz="-0.27646 -0.13195 -0.11542"
+      rpy="0 0 0" />
+    <parent
+      link="RB_thigh_Link" />
+    <child
+      link="RB_calf_Link" />
+    <axis
+      xyz="0 0.99997 -0.008203" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+
+  <link name="LB_hip_Link">
+    <inertial>
+      <origin
+        xyz="-0.12276 0.014879 0.0040606"
+        rpy="0 0 0" />
+      <mass
+        value="3.5" />
+      <inertia
+        ixx="0.0042929"
+        ixy="-1.6576E-05"
+        ixz="8.322E-06"
+        iyy="0.0076643"
+        iyz="-1.3993E-05"
+        izz="0.0048361" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LB_hip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LB_hip_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="LB_hip_joint"
+    type="revolute">
+    <origin
+      xyz="-0.2265 0.077 0.0015"
+      rpy="0 0 0" />
+    <parent
+      link="trunk" />
+    <child
+      link="LB_hip_Link" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+  <link
+    name="LB_thigh_Link">
+    <inertial>
+      <origin
+        xyz="-0.11536 0.12738 -0.036204"
+        rpy="0 0 0" />
+      <mass
+        value="1.0646" />
+      <inertia
+        ixx="0.0017794"
+        ixy="4.3351E-05"
+        ixz="-0.0018658"
+        iyy="0.0076033"
+        iyz="3.8408E-05"
+        izz="0.0059681" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LB_thigh_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8902 0.8902 0.91373 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LB_thigh_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="LB_thigh_joint"
+    type="revolute">
+    <origin
+      xyz="-0.1261 -0.023471 0.0045206"
+      rpy="0 0 0" />
+    <parent
+      link="LB_hip_Link" />
+    <child
+      link="LB_thigh_Link" />
+    <axis
+      xyz="0 -0.99998 0.0066006" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+  <link
+    name="LB_calf_Link">
+    <inertial>
+      <origin
+        xyz="0.095055 -1.0125E-05 0.0013944"
+        rpy="0 0 0" />
+      <mass
+        value="0.38063" />
+      <inertia
+        ixx="0.00016887"
+        ixy="7.0625E-07"
+        ixz="0.00025482"
+        iyy="0.0059361"
+        iyz="-8.4078E-07"
+        izz="0.0058036" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LB_calf_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8902 0.8902 0.91373 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://bengine_description/meshes/LB_calf_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="LB_calf_joint"
+    type="revolute">
+    <origin
+      xyz="-0.27519 0.13021 -0.12033"
+      rpy="0 0 0" />
+    <parent
+      link="LB_thigh_Link" />
+    <child
+      link="LB_calf_Link" />
+    <axis
+      xyz="0 -0.99998 -0.0066006" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="12" />
+  </joint>
+
+</robot>
